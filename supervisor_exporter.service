@@ -1,0 +1,36 @@
+[Unit]
+Description=Supervisor Exporter
+After=supervisord.service
+Requires=supervisord.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/supervisor_exporter \
+    --web.listen-address=10.126.17.55:9266 \
+    --supervisor.sock=/etc/supervisord.d/supervisor.sock
+Restart=on-failure
+RestartSec=5
+
+# ---- 安全加固 ----
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/etc/supervisord.d
+ReadOnlyPaths=/
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# SystemCallFilter 移除 — Go 运行时需要较多 syscall，与其他加固措施配合已足够安全
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

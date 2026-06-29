@@ -1,0 +1,4 @@
+supervisor_exporter
+supervisor_exporter_darwin*
+*.exe
+.DS_Store
